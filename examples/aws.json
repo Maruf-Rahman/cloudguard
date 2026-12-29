@@ -1,0 +1,1 @@
+{"schema_version":1,"provider":"aws","configuration":{"s3_public_access_block":true,"cloudtrail_enabled":false,"root_mfa_enabled":null}}

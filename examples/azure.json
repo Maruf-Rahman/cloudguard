@@ -1,0 +1,1 @@
+{"schema_version":1,"provider":"azure","configuration":{"storage_allow_blob_public_access":false,"storage_https_only":true,"storage_minimum_tls_version":"1.0"}}

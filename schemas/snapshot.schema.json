@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CloudGuard normalized snapshot v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "provider",
+    "configuration"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "provider": {
+      "enum": [
+        "aws",
+        "azure",
+        "cloudflare"
+      ]
+    },
+    "configuration": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "aws"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "configuration": {
+            "additionalProperties": false,
+            "properties": {
+              "s3_public_access_block": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "cloudtrail_enabled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "root_mfa_enabled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "azure"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "configuration": {
+            "additionalProperties": false,
+            "properties": {
+              "storage_allow_blob_public_access": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "storage_https_only": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "storage_minimum_tls_version": {
+                "enum": [
+                  "1.0",
+                  "1.1",
+                  "1.2",
+                  "1.3",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "cloudflare"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "configuration": {
+            "additionalProperties": false,
+            "properties": {
+              "ssl_mode": {
+                "enum": [
+                  "off",
+                  "flexible",
+                  "full",
+                  "strict",
+                  "origin_pull",
+                  null
+                ]
+              },
+              "minimum_tls_version": {
+                "enum": [
+                  "1.0",
+                  "1.1",
+                  "1.2",
+                  "1.3",
+                  null
+                ]
+              },
+              "managed_waf_enabled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
